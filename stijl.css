@@ -1,0 +1,207 @@
+@font-face {
+  font-family: "DM Sans";
+  font-weight: 100 1000;
+  font-style: normal;
+  font-display: swap;
+  src: url("assets/fonts/dm-sans.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Newsreader";
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  src: url("assets/fonts/newsreader.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Newsreader";
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+  src: url("assets/fonts/newsreader-italic.woff2") format("woff2");
+}
+
+/* Gedeelde basis voor navigatie, toetsenbord en kleine schermen */
+*, *::before, *::after { box-sizing: border-box }
+:root { --gutter: clamp(20px,5.6vw,84px); --width: 1224px; --bar: 72px; scroll-padding-top: calc(var(--bar) + 10px) }
+body,h1,h2,h3,h4,p,ul,ol,figure,dl,dd { margin: 0 }
+body { color: var(--ink); background: var(--paper); font: 400 1rem/1.55 var(--body),Arial,sans-serif; -webkit-font-smoothing: antialiased }
+img { display:block; max-width:100%; height:auto }
+button,input,textarea,select { color:inherit; font:inherit; border-radius:0 }
+button,summary { cursor:pointer }
+button { border:0; background:none; padding:0; text-align:inherit }
+a { color:inherit; text-decoration:none; text-underline-offset:.2em }
+a,button,summary { -webkit-tap-highlight-color:transparent; touch-action:manipulation }
+a[href^="mailto:"] { overflow-wrap:anywhere }
+p { text-wrap:pretty }
+h1,h2,h3 { text-wrap:balance; line-height:1.07 }
+address { font-style:normal }
+svg { display:block }
+.icon { width:1.22em; height:1.22em; flex:none }
+li::marker { color:currentColor }
+[hidden],dialog:not([open]) { display:none !important }
+:focus-visible { outline:3px solid var(--focus); outline-offset:4px; box-shadow:0 0 0 4px var(--paper) }
+.skip { position:fixed; z-index:200; left:12px; top:12px; background:white; color:black; padding:14px; transform:translateY(-180%) }
+.skip:focus { transform:none }
+.sr { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0 }
+.wrap { width:min(calc(100% - var(--gutter)*2),var(--width)); margin-inline:auto }
+.mast { position:sticky; top:0; z-index:20; background:var(--paper) }
+.top { display:flex; align-items:center; gap:12px; min-height:var(--bar); position:relative }
+.brand { display:inline-flex; align-items:center; flex-shrink:0; width:fit-content; color:var(--ink); line-height:1 }
+.top .brand { margin-right:auto }
+.toggle,.dismiss { width:44px; height:44px; flex:none; display:grid; place-items:center }
+.toggle { margin-right:-8px }
+.toggle .icon,.dismiss .icon { width:24px; height:24px }
+.toggle[aria-expanded="false"] .i-close,.toggle[aria-expanded="true"] .i-menu { display:none }
+.top nav { display:none; position:absolute; top:100%; left:calc(-1 * var(--gutter)); right:calc(-1 * var(--gutter)); padding:8px var(--gutter) 18px; background:var(--paper); border-top:1px solid var(--line); box-shadow:0 20px 24px #121e3012; max-height:calc(100dvh - var(--bar)); overflow:auto }
+.top nav.open { display:grid }
+.top nav a { display:flex; align-items:center; min-height:50px; border-bottom:1px solid var(--line); font-weight:550; letter-spacing:-.02em }
+.top nav a:last-child { border-bottom:none }
+.top nav a:hover,.textlink:hover,footer a:not(.brand):hover { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:5px }
+.textlink { display:inline-flex; width:fit-content; align-items:center; gap:.58em; font-weight:600; min-height:44px }
+summary { display:flex; align-items:center; justify-content:space-between; gap:12px; list-style:none }
+summary::-webkit-details-marker { display:none }
+summary .i-more,summary .i-chevron { transition:transform .2s ease }
+details[open] > summary .i-more { transform:rotate(45deg) }
+details[open] > summary .i-chevron { transform:rotate(180deg) }
+html:has(dialog[open]) { overflow:hidden }
+dialog { background:var(--paper); color:var(--ink); width:min(94vw,560px); max-width:none; max-height:92dvh; border:0; border-radius:10px; padding:0; overscroll-behavior:contain }
+dialog::backdrop { background:#091c28aa }
+.dismiss { position:absolute; top:12px; right:12px; border-radius:50%; background:var(--paper) }
+.dismiss:hover,.toggle:hover { color:var(--focus) }
+.credit { padding-block:24px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; column-gap:16px; row-gap:6px; border-top:1px solid var(--line); font-size:.8rem }
+.credit a { display:inline-flex; align-items:center; min-height:40px; gap:.45rem }
+@media(min-width:960px) {
+  :root { --bar:88px }
+  .toggle { display:none }
+  .top { gap:clamp(24px,4.2vw,72px) }
+  .top nav,.top nav.open { display:flex; position:static; padding:0; border:0; gap:clamp(20px,2.4vw,36px); max-height:none; overflow:visible; box-shadow:none; align-items:center }
+  .top nav a { font-size:.94rem; border:0 }
+  .credit { padding-block:16px }
+}
+@media(min-width:960px) and (max-width:1100px) { :root { --gutter:4vw } }
+@media(max-height:480px) { .mast { position:relative } :root { scroll-padding-top:8px } }
+@media(prefers-reduced-motion:no-preference) {
+  html { scroll-behavior:smooth }
+  a,button { transition:color .18s ease,background-color .18s ease,border-color .18s ease }
+  .textlink .icon { transition:transform .18s ease }
+  .textlink:hover .i-next { transform:translateX(3px) }
+  .textlink:hover .i-go { transform:translate(2px,-2px) }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { transition:none !important; scroll-behavior:auto !important; animation:none !important }
+}
+
+/* FysioProf */
+:root {
+  --ink:#103f3e; --body:"DM Sans"; --paper:#fcf9f0; --line:#103f3e38;
+  --accent:#bc4c26; --deep:#095554; --focus:#ab431a; --serif:"Newsreader",Georgia,serif;
+}
+.mast { border-bottom:1px solid #1343421a }
+.brand { font-size:clamp(1.38rem,4vw,1.9rem); font-weight:690; letter-spacing:-.06em; gap:7px }
+.brand img { width:1.41em }
+.pill { display:inline-flex; min-height:54px; align-items:center; justify-content:center; gap:10px; padding:0 24px; color:var(--paper); background:var(--deep); border-radius:100px; font-size:1rem; letter-spacing:-.02em; font-weight:620; white-space:nowrap }
+.pill:hover { background:#073e3b }
+.top-cta { min-height:42px; padding-inline:16px; font-size:.875rem; gap:9px; color:var(--ink); background:transparent; border:1px solid var(--ink) }
+.top-cta:hover { color:var(--paper) }
+.wide { display:none }
+.intro { padding-block:40px 48px; display:grid; gap:28px; align-items:center }
+.eyebrow { font-size:.72rem; color:#17605b; font-weight:720; letter-spacing:.12em; line-height:1.4; display:flex; align-items:center; gap:9px; text-transform:uppercase }
+.eyebrow .icon { color:var(--accent); width:1.52em; height:1.52em; stroke-width:2 }
+h1,h2,h3 { font-family:var(--serif); font-weight:445; letter-spacing:-.042em; word-spacing:.055em; line-height:1 }
+h1 { margin:25px 0 16px; font-size:clamp(3.55rem,16.9vw,5.6rem); line-height:.94 }
+em { color:var(--deep); font-weight:415; letter-spacing:-.045em }
+.dek,.visit p:not(.eyebrow),.booking p:not(.eyebrow) { font-size:1.02rem; line-height:1.58; color:#405755; max-width:42ch }
+.actions { display:flex; gap:clamp(11px,4vw,28px); align-items:center; margin:23px 0 13px; flex-wrap:wrap }
+.call { padding-inline:20px; font-weight:660 }
+.actions .textlink { color:var(--ink); font-size:.89rem; gap:.3em }
+.actions .textlink .icon { width:1.08em }
+.today { color:#405755; display:flex; align-items:center; gap:8px; font-size:.84375rem; line-height:1.45 }
+.today .icon { color:var(--accent); width:18px; height:18px }
+.illustration { position:relative }
+.illustration img { width:100%; aspect-ratio:1.14; object-fit:cover; object-position:50% 0; border-radius:32% 3% 32% 3% }
+.waves { position:absolute; width:19%; height:auto; bottom:10%; left:-4%; color:#0b5253; transform:rotate(-9deg) }
+.split { display:grid; gap:35px; align-items:start }
+.treatments,.visit,.practice { padding-block:clamp(56px,7vw,100px) }
+.treatments { background:#e9efe5 }
+h2 { font-size:clamp(2.55rem,5.25vw,4.14rem); margin-block:22px 0 }
+.split .eyebrow::before,.booking .eyebrow::before { content:""; height:2px; width:26px; background:#d75b2f }
+.all { margin-top:17px; color:var(--deep); text-decoration:underline; text-underline-offset:5px }
+.therapies { border-top:1px solid var(--line) }
+.therapies details { border-bottom:1px solid var(--line) }
+.therapies summary { min-height:75px; font-size:clamp(1.24rem,2.1vw,1.68rem); font-weight:510; letter-spacing:-.04em; line-height:1.2 }
+.therapies summary:hover { color:var(--accent) }
+.therapies summary .icon { width:26px; height:26px; stroke-width:1.45 }
+.therapies p { padding:0 16px 27px 0; max-width:56ch; color:#3e5754 }
+.visit { align-items:center }
+.visit-copy p:not(.eyebrow) { margin-top:1.2em }
+.visit-options { display:flex; flex-wrap:wrap; align-items:center; gap:12px 23px; margin-top:24px }
+.team-link { min-height:50px; font-size:1rem; letter-spacing:-.02em; font-weight:550; border-bottom:1px solid var(--line) }
+.team-link:hover { text-decoration:underline; text-underline-offset:5px }
+#team { width:min(94vw,800px) }
+#team .booking { padding-bottom:24px }
+.roster { list-style:none; padding:0; display:grid; margin:4px 0 8px; grid-template-columns:1fr; column-gap:30px }
+.roster li { display:flex; align-items:center; gap:14px; padding:12px 0; border-top:1px solid var(--line); font-size:.91rem; line-height:1.35; color:#405755 }
+.roster img { width:52px; height:52px; flex:none; object-fit:cover; object-position:50% 30%; border-radius:50% }
+.roster strong { display:block; font-size:1.03rem; font-weight:650; color:var(--ink); letter-spacing:-.023em; margin-bottom:3px }
+@media(min-width:785px) { .roster { grid-template-columns:1fr 1fr } .roster img { width:62px; height:62px } }
+@media(min-width:960px) { .team-link { font-size:.94rem; border:0 } }
+.gym { display:grid; grid-template-columns:1fr .44fr .32fr; grid-template-rows:auto 75px }
+.gym img { width:100%; height:100%; object-fit:cover }
+.gym img:first-child { grid-column:1/3; grid-row:1; aspect-ratio:1.08; border-radius:4px 27% 4px 4px }
+.gym img:last-child { grid-column:2/4; grid-row:1/3; height:auto; aspect-ratio:1; align-self:end; border:7px solid var(--paper); border-radius:50% }
+.practice,footer { background:#103f3e; color:var(--paper); --line:#fff4 }
+.practice .eyebrow,.practice em { color:#bcded2 }
+.practice h2 { font-size:clamp(2.3rem,4.3vw,3.8rem) }
+.practice h3 { font-size:clamp(2rem,3vw,2.55rem); margin:0 0 17px }
+address { margin-top:23px; font-size:1.07rem }
+address a { display:flex; align-items:center; gap:10px; width:fit-content; min-height:42px }
+address a:hover { text-decoration:underline }
+.route { margin-bottom:13px; color:#d5ede2 }
+dl div { display:flex; gap:10px; justify-content:space-between; padding-block:12px; border-top:1px solid var(--line) }
+dd { font-variant-numeric:tabular-nums }
+.credit { color:#c8ded5 }
+.booking { padding:clamp(26px,5vw,47px) }
+.booking h2 { font-size:clamp(2.45rem,6vw,3.3rem); margin:28px 0 16px }
+.booking .call { margin:22px 0 }
+.booking .textlink { margin-top:12px }
+@media(max-width:374px) {
+  .top { gap:6px }
+  .top-cta { padding-inline:12px }
+  .top-cta .icon { display:none }
+  .actions { row-gap:6px }
+  .actions .call { width:100% }
+  .today { align-items:flex-start }
+}
+@media(min-width:535px) {
+  .wide { display:inline }
+  .top-cta { min-height:46px; padding-inline:21px; font-size:.95rem }
+  .actions .textlink { font-size:1rem; gap:.52em }
+  .call { padding-inline:26px; min-height:57px; font-size:1.05rem }
+  .today { font-size:.92rem }
+  .illustration { max-width:650px }
+}
+@media(min-width:760px) {
+  .intro { padding-block:clamp(40px,4.5vw,74px) clamp(56px,5.2vw,80px); grid-template-columns:1fr .99fr; gap:4.7% }
+  h1 { font-size:clamp(4.85rem,8.35vw,7.3rem); margin:clamp(25px,2.65vw,39px) 0 20px; line-height:.92 }
+  .illustration img { aspect-ratio:1.025 }
+  .waves { width:23%; left:-7%; bottom:13% }
+  .split { grid-template-columns:.94fr 1.06fr; gap:8% }
+  .therapies summary { min-height:87px }
+  .visit { grid-template-columns:1.04fr .96fr }
+  .intro .dek,.visit p:not(.eyebrow) { font-size:clamp(1.075rem,1.45vw,1.2rem) }
+  .actions { margin:30px 0 17px; gap:clamp(16px,2.4vw,36px) }
+  .eyebrow { font-size:.775rem }
+}
+@media(min-width:760px) and (max-width:980px) {
+  .actions { row-gap:5px }
+  .actions .call { padding-inline:15px; font-size:1rem; min-height:50px }
+  .actions .textlink { font-size:.9rem; gap:.3em }
+  .today { align-items:flex-start }
+  .illustration img { aspect-ratio:.86 }
+}
+@media(min-width:960px) and (max-width:1080px) {
+  .top { gap:28px }
+  .top .brand { font-size:1.65rem }
+  .top-cta { font-size:.87rem; padding-inline:16px }
+  .top nav a,.team-link { font-size:.875rem }
+}
